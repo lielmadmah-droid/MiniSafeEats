@@ -1,15 +1,16 @@
-namespace MiniSafeEats.Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
 
-public class User : ContentPage
+namespace MiniSafeEats.Models
 {
-	public User()
-	{
-		Content = new VerticalStackLayout
-		{
-			Children = {
-				new Label { HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.Center, Text = "Welcome to .NET MAUI!"
-				}
-			}
-		};
-	}
+    internal class User
+    {
+        //אינטרנל בשביל שרק הוא ומי שיורש ממנו יוכלו לגשת אליו
+        internal int UserId { get; set; }
+        internal string Username { get; set; }
+        internal string Email { get; set; }
+        internal string PasswordHash { get; set; }
+        internal string Role { get; set; }
+    }
 }
