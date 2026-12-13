@@ -4,15 +4,15 @@ using System.Text;
 
 namespace MiniSafeEats.Models
 {
-    internal class Restaurant
+    public class Restaurant
     {
-        internal int RestaurantId { get; set; }
-        internal string Name { get; set; }
-        internal string Address { get; set; }
-        internal string PhoneNumber { get; set; }
+        public int RestaurantId { get; set; }
+        public string Name { get; set; }
+        public string Address { get; set; }
+        public string PhoneNumber { get; set; }
 
         //יהיה רלוונטי לפרוייקט הגדול שיהיה שימוש חיצוני בגוגל מפות
-        //internal double Latitude { get; set; }  
-        //internal double Longitude { get; set; }
+        //public double Latitude { get; set; }  
+        //public double Longitude { get; set; }
     }
 }

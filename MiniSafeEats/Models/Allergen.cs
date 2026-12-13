@@ -4,9 +4,9 @@ using System.Text;
 
 namespace MiniSafeEats.Models
 {
-    internal class Allergen
+    public class Allergen
     {
-        internal int AllergenId { get; set; }
-        internal string Name { get; set; }
+        public int AllergenId { get; set; }
+        public string Name { get; set; }
     }
 }

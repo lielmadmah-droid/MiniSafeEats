@@ -4,13 +4,13 @@ using System.Text;
 
 namespace MiniSafeEats.Models
 {
-    internal class Dish
+    public class Dish
     {
-        internal int DishId { get; set; }
-        internal int RestaurantId { get; set; }
-        internal string Name { get; set; }
-        internal string Description { get; set; }
-        internal decimal Price { get; set; }
-        internal string Category { get; set; }
+        public int DishId { get; set; }
+        public int RestaurantId { get; set; }
+        public string Name { get; set; }
+        public string Description { get; set; }
+        public decimal Price { get; set; }
+        public string Category { get; set; }
     }
 }

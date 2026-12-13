@@ -4,13 +4,12 @@ using System.Text;
 
 namespace MiniSafeEats.Models
 {
-    internal class User
+    public class User
     {
-        //אינטרנל בשביל שרק הוא ומי שיורש ממנו יוכלו לגשת אליו
-        internal int UserId { get; set; }
-        internal string Username { get; set; }
-        internal string Email { get; set; }
-        internal string PasswordHash { get; set; }
-        internal string Role { get; set; }
+        public int UserId { get; set; }
+        public string Username { get; set; }
+        public string Email { get; set; }
+        public string PasswordHash { get; set; }
+        public string Role { get; set; }
     }
 }

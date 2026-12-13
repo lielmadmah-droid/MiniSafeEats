@@ -4,10 +4,10 @@ using System.Text;
 
 namespace MiniSafeEats.Models
 {
-    internal class UserAllergen
+    public class UserAllergen
     {
-        internal int UserAllergenId { get; set; }
-        internal int UserId { get; set; }
-        internal int AllergenId { get; set; }
+        public int UserAllergenId { get; set; }
+        public int UserId { get; set; }
+        public int AllergenId { get; set; }
     }
 }
