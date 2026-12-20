@@ -1,4 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
+using MiniSafeEats.Services;
+
+
 
 namespace MiniSafeEats
 {
@@ -18,7 +21,7 @@ namespace MiniSafeEats
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
-
+            builder.Services.AddSingleton<IDataBaseServices, DataBaseServices>();
             return builder.Build();
         }
     }

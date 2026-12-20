@@ -7,7 +7,7 @@ namespace MiniSafeEats
 {
     //הגדרות החיבור לקובץ אס קיו אל לייט
     //סטטי בשביל שלא יצטרכו להגדיר משתנה ורק אז לגשת לתכונות
-    public static class constants
+    public static class Constants
     {
         //שם הקובץ של אס קיו אל לייט
         public const string DatabaseFilename = "MiniSafeEats.db3";
