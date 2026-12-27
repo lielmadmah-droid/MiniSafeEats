@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- כיוון מימין לשמאל עבור השפה העברית -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniSafeEats.Views.LoginPage"
+             Title="{Binding Title}"
+             FlowDirection="RightToLeft"
+             BackgroundColor="{StaticResource LightAccentColor}">
+
+    <!-- גלילה למקרה שהמקלדת נפתחת ומסתירה חלק מהמסך בטלפונים קטנים -->
+    <ScrollView>
+        <!-- סידור כל הרכיבים אחד מתחת לשני -->
+        <VerticalStackLayout Padding="24"
+                             Spacing="16"
+                             VerticalOptions="Center">
+
+            <!-- כותרת ראשית מעוצבת לפי סגנון הכותרת שהוגדר בקובץ הסגנונות -->
+            <Label Text="Safe Eats"
+                    Style="{StaticResource TitleLabelStyle}"
+                    HorizontalOptions="Center" />
+
+            <!-- תת-כותרת קצרה -->
+            <Label Text="ברוכים הבאים למקום הבטוח שלכם התחברו כדי למצוא מסעדות ומנות בטוחות עבורכם"
+                   TextColor="{StaticResource TextDark}"
+                   HorizontalOptions="Center"
+                   FontSize="20"
+                   Margin="0,0,0,12" />
+
+            <!-- שדה קלט לאימייל עם מקלדת מותאמת לאימייל -->
+            <Entry Placeholder="אימייל"
+                   Text="{Binding Email}"
+                   Keyboard="Email"
+                   Style="{StaticResource FormEntryStyle}" />
+
+            <!-- שדה קלט לסיסמה שמסתיר את התווים לשמירה על פרטיות -->
+            <Entry Placeholder="סיסמה"
+                   Text="{Binding Password}"
+                   IsPassword="True"
+                   Style="{StaticResource FormEntryStyle}" />
+
+            <!-- תווית הודעת שגיאה: מוצגת רק כשיש שגיאה -->
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}"
+                   Style="{StaticResource ErrorLabelStyle}"
+                   HorizontalOptions="Center" />
+
+            <!-- מחוון טעינה שרץ ומוצג רק בזמן בדיקה מול מסד הנתונים -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               Color="{StaticResource PrimaryColor}"
+                               HorizontalOptions="Center" />
+
+            <!-- כפתור התחברות ראשי שננעל בזמן טעינה כדי למנוע לחיצות כפולות -->
+            <Button Text="התחברות"
+                    Command="{Binding LoginCommand}"
+                    IsEnabled="{Binding IsNotLoading}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Margin="0,8,0,0" />
+
+            <!-- כפתור משני למעבר למסך הרשמה -->
+            <Button Text="אין לך חשבון? הירשמו עכשיו"
+                    Command="{Binding GoToRegisterCommand}"
+                    IsEnabled="{Binding IsNotLoading}"
+                    Style="{StaticResource SecondaryButtonStyle}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

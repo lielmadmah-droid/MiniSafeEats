@@ -1,14 +1,25 @@
 <?xml version="1.0" encoding="UTF-8" ?>
+<!-- מעטפת הניווט של האפליקציה: מגדירה את המסכים ואת סדר העלייה שלהם -->
 <Shell
     x:Class="MiniSafeEats.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:MiniSafeEats"
+    xmlns:views="clr-namespace:MiniSafeEats.Views"
+    Shell.FlyoutBehavior="Disabled"
     Title="MiniSafeEats">
 
+    <!-- המסך הראשון ברשימה הוא מסך הפתיחה: הגדרנו כאן את מסך ההתחברות -->
     <ShellContent
-        Title="Home"
+        Title="התחברות"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="LoginPage" />
+
+    <!-- העמוד הראשי שאליו עוברים רק לאחר התחברות מוצלחת -->
+    <ShellContent
+        Title="ראשי"
         ContentTemplate="{DataTemplate local:MainPage}"
         Route="MainPage" />
 
 </Shell>
+    

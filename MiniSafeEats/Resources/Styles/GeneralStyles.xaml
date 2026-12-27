@@ -4,7 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
     <!-- צבעים מרכזיים של האפליקציה - גווני טורקיז בהיר -->
     <Color x:Key="PrimaryColor">#5EB8A6</Color>
-    <Color x:Key="LightAccentColor">#E8F7F4</Color>
+    <Color x:Key="LightAccentColor">#e4f2f1</Color>
     <Color x:Key="SecondaryAccentColor">#7DDBC8</Color>
     <Color x:Key="ErrorRed">#D32F2F</Color>
     <Color x:Key="TextDark">#212121</Color>
@@ -13,7 +13,7 @@
 
     <!-- סגנון לכותרת ראשית במסכים -->
     <Style x:Key="TitleLabelStyle" TargetType="Label">
-        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontSize" Value="50" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="TextColor" Value="{StaticResource PrimaryColor}" />
         <Setter Property="HorizontalOptions" Value="Center" />
@@ -29,7 +29,7 @@
 
     <!-- סגנון לשדות קלט (אימייל, סיסמה וכו') -->
     <Style x:Key="FormEntryStyle" TargetType="Entry">
-        <Setter Property="BackgroundColor" Value="{StaticResource InputBackground}" />
+        <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="TextColor" Value="{StaticResource TextDark}" />
         <Setter Property="PlaceholderColor" Value="{StaticResource TextMuted}" />
         <Setter Property="HeightRequest" Value="48" />
@@ -41,7 +41,7 @@
     <Style x:Key="PrimaryButtonStyle" TargetType="Button">
         <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}" />
         <Setter Property="TextColor" Value="White" />
-        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontSize" Value="25" />
         <Setter Property="FontAttributes" Value="Bold" />
         <Setter Property="CornerRadius" Value="10" />
         <Setter Property="HeightRequest" Value="50" />
@@ -52,7 +52,7 @@
     <Style x:Key="SecondaryButtonStyle" TargetType="Button">
         <Setter Property="BackgroundColor" Value="Transparent" />
         <Setter Property="TextColor" Value="{StaticResource PrimaryColor}" />
-        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontSize" Value="20" />
         <Setter Property="BorderWidth" Value="0" />
     </Style>
 </ResourceDictionary>

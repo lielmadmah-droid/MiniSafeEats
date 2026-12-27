@@ -1,5 +1,8 @@
 ﻿using Microsoft.Extensions.Logging;
 using MiniSafeEats.Services;
+using MiniSafeEats.ViewModels;
+using MiniSafeEats.Views;
+
 
 
 
@@ -22,6 +25,8 @@ namespace MiniSafeEats
     		builder.Logging.AddDebug();
 #endif
             builder.Services.AddSingleton<IDataBaseServices, DataBaseServices>();
+            builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<LoginPage>();
             return builder.Build();
         }
     }
