@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniSafeEats.Views.RegisterPage"
+             Title="הרשמה"
+             FlowDirection="RightToLeft"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource LightAccentColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,40" Spacing="16" VerticalOptions="Center">
+
+            <!-- כותרת המסך -->
+            <Label Text="משתמש חדש"
+                   Style="{StaticResource TitleLabelStyle}"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,8" />
+
+            <!-- שדה שם משתמשת -->
+            <Entry Placeholder="שם משתמש"
+                   Text="{Binding Username}"
+                   Style="{StaticResource FormEntryStyle}" />
+
+            <!-- שדה כתובת אימייל -->
+            <Entry Placeholder="כתובת אימייל"
+                   Text="{Binding Email}"
+                   Keyboard="Email"
+                   Style="{StaticResource FormEntryStyle}" />
+
+            <!-- שדה סיסמה -->
+            <Entry Placeholder="סיסמה"
+                   Text="{Binding Password}"
+                   IsPassword="True"
+                   Style="{StaticResource FormEntryStyle}" />
+
+            <!-- שדה אימות סיסמה -->
+            <Entry Placeholder="אימות סיסמה"
+                   Text="{Binding ConfirmPassword}"
+                   IsPassword="True"
+                   Style="{StaticResource FormEntryStyle}" />
+
+
+            <!-- כותרת קטנה לבחירת אלרגנים -->
+            <Label Text="בחרי אלרגיות (אם יש):"
+       FontAttributes="Bold"
+       Margin="0,8,0,0" />
+
+            <!-- רשימת תיבות סימון לאלרגנים שנטענו ממסד הנתונים -->
+            <CollectionView ItemsSource="{Binding Allergens}"
+                HeightRequest="180">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <HorizontalStackLayout Spacing="8"
+                                   Padding="0,4"
+                                   VerticalOptions="Center">
+                            <CheckBox IsChecked="{Binding IsSelected}" />
+                            <Label Text="{Binding Name}"
+                       VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+
+            <!-- הודעת שגיאה במידה וקיימת -->
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding HasError}"
+                   Style="{StaticResource ErrorLabelStyle}"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- מחוון טעינה בזמן שמירה -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HorizontalOptions="Center" />
+
+            <!-- כפתור הרשמה ראשי -->
+            <Button Text="הרשמה"
+                    Command="{Binding RegisterCommand}"
+                    IsEnabled="{Binding IsNotBusy}"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Margin="0,8,0,0" />
+
+            <!-- כפתור חזרה למסך ההתחברות -->
+            <Button Text="כבר יש לך חשבון? התחברי"
+                    Command="{Binding GoToLoginCommand}"
+                    Style="{StaticResource SecondaryButtonStyle}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
