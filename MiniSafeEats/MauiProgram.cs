@@ -25,7 +25,7 @@ namespace MiniSafeEats
     		builder.Logging.AddDebug();
 #endif
             builder.Services.AddSingleton<IDataBaseServices, DataBaseServices>();
-            builder.Services.AddTransient<LoginViewModel>();
+            builder.Services.AddTransient<LoginViewModels>();
             builder.Services.AddTransient<LoginPage>();
             return builder.Build();
         }

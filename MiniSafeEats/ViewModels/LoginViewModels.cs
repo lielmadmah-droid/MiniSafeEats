@@ -8,7 +8,7 @@ using System.Windows.Input;
 namespace MiniSafeEats.ViewModels
 {
     // יורשת ומקבלת אוטומטית את מצב הטעינה, מצב אי הטעינה, הכותרת ואת הפעולה לעדכון המסך
-    public class LoginViewModel:baseViewModels
+    public class LoginViewModels:baseViewModels
     {
         // שדה פרטי לשמירת הגישה למסד הנתונים (מוזרק מבחוץ באמצעות דפנדנסי אינג'קשן
         private readonly IDataBaseServices _databaseService;
@@ -19,7 +19,7 @@ namespace MiniSafeEats.ViewModels
         private string _errorMessage = string.Empty;
 
         // בנאי מקבל את שירות מסד הנתונים מהמערכת מקובץ ההפעלה הראשי
-        public LoginViewModel(IDataBaseServices databaseService)
+        public LoginViewModels(IDataBaseServices databaseService)
         {
             _databaseService = databaseService;
             Title = "התחברות";

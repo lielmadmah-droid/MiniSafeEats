@@ -5,7 +5,7 @@ namespace MiniSafeEats.Views
     public partial class LoginPage : ContentPage
     {
         // קונסטרקטור שמקבל את מודל התצוגה באופן אוטומטי מהזרקת התלויות
-        public LoginPage(LoginViewModel viewModel)
+        public LoginPage(LoginViewModels viewModel)
         {
             // טוען את כל הרכיבים הוויזואליים שהגדרנו בקובץ העיצוב
             InitializeComponent();

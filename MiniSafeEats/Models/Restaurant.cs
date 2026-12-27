@@ -1,11 +1,14 @@
-﻿using System;
+﻿using SQLite;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace MiniSafeEats.Models
 {
+    [Table("Restaurants")]
     public class Restaurant
     {
+        [PrimaryKey, AutoIncrement]
         public int RestaurantId { get; set; }
         public string Name { get; set; }
         public string Address { get; set; }
