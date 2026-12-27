@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+    <!-- צבעים מרכזיים של האפליקציה - גווני טורקיז בהיר -->
+    <Color x:Key="PrimaryColor">#5EB8A6</Color>
+    <Color x:Key="LightAccentColor">#E8F7F4</Color>
+    <Color x:Key="SecondaryAccentColor">#7DDBC8</Color>
+    <Color x:Key="ErrorRed">#D32F2F</Color>
+    <Color x:Key="TextDark">#212121</Color>
+    <Color x:Key="TextMuted">#616161</Color>
+    <Color x:Key="InputBackground">#F5F5F5</Color>
+
+    <!-- סגנון לכותרת ראשית במסכים -->
+    <Style x:Key="TitleLabelStyle" TargetType="Label">
+        <Setter Property="FontSize" Value="28" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextColor" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="Margin" Value="0,10,0,5" />
+    </Style>
+
+    <!-- סגנון להודעות שגיאה (למשל סיסמה שגויה בהתחברות) -->
+    <Style x:Key="ErrorLabelStyle" TargetType="Label">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="TextColor" Value="{StaticResource ErrorRed}" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+    </Style>
+
+    <!-- סגנון לשדות קלט (אימייל, סיסמה וכו') -->
+    <Style x:Key="FormEntryStyle" TargetType="Entry">
+        <Setter Property="BackgroundColor" Value="{StaticResource InputBackground}" />
+        <Setter Property="TextColor" Value="{StaticResource TextDark}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextMuted}" />
+        <Setter Property="HeightRequest" Value="48" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="Margin" Value="0,4" />
+    </Style>
+
+    <!-- סגנון לכפתור ראשי (כמו "התחבר" או "הירשם") -->
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="TextColor" Value="White" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="HeightRequest" Value="50" />
+        <Setter Property="Margin" Value="0,10,0,0" />
+    </Style>
+
+    <!-- סגנון לכפתור משני / קישור (כמו "עבור להרשמה") -->
+    <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+        <Setter Property="TextColor" Value="{StaticResource PrimaryColor}" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="BorderWidth" Value="0" />
+    </Style>
+</ResourceDictionary>
