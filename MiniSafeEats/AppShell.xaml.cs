@@ -6,6 +6,8 @@
         {
             InitializeComponent();
             Routing.RegisterRoute(nameof(Views.RegisterPage), typeof(Views.RegisterPage));
+            // רישום נתיב הניווט למסך הבית
+            Routing.RegisterRoute(nameof(Views.MainPage), typeof(Views.MainPage));
         }
     }
 }

@@ -57,7 +57,7 @@ namespace MiniSafeEats.Services
                 int glutenId = allAllergens.First(a => a.Name == "גלוטן").AllergenId;
                 int lactoseId = allAllergens.First(a => a.Name == "לקטוז").AllergenId;
 
-                // יצירת מסעדה לדוגמה
+                // יצירת מסעדה אחת לדוגמה
                 var restaurant = new Restaurant
                 {
                     Name = "החמוסייה של ליאל ואיילת",
@@ -85,12 +85,112 @@ namespace MiniSafeEats.Services
                     Price = 68,
                     Category = "עיקריות"
                 };
-                await _database.InsertAsync(safeDish);
-                await _database.InsertAsync(notSafeDish);
+            await _database.InsertAsync(safeDish);
+            await _database.InsertAsync(notSafeDish);
 
-                // קישור האלרגנים (גלוטן ולקטוז) לפסטה
-                await AddDishAllergenAsync(notSafeDish.DishId, glutenId);
-                await AddDishAllergenAsync(notSafeDish.DishId, lactoseId);
+            // יצירת מסעדה שנייה לדוגמה
+            var restaurant2 = new Restaurant
+            {
+                Name = "הפיצרייה של נועה",
+                Address = "אחוזה 50, רעננה",
+                PhoneNumber = "09-8888888"
+            };
+            await _database.InsertAsync(restaurant2);
+
+            // הוספת שתי מנות למסעדה השנייה
+            var r2Dish1 = new Dish
+            {
+                RestaurantId = restaurant2.RestaurantId,
+                Name = "פיצה מרגריטה ללא גלוטן",
+                Description = "בצק מיוחד ללא גלוטן, רוטב עגבניות טרי וגבינת מוצרלה",
+                Price = 62,
+                Category = "עיקריות"
+            };
+            var r2Dish2 = new Dish
+            {
+                RestaurantId = restaurant2.RestaurantId,
+                Name = "סלט קפרזה",
+                Description = "עגבניות שרי, כדורי מוצרלה, בזיליקום ושמן זית",
+                Price = 48,
+                Category = "ראשונות"
+            };
+            await _database.InsertAsync(r2Dish1);
+            await _database.InsertAsync(r2Dish2);
+
+            // יצירת מסעדה שלישית לדוגמה
+            var restaurant3 = new Restaurant
+            {
+                Name = "בית הקפה הירוק",
+                Address = "ויצמן 12, רעננה",
+                PhoneNumber = "09-6666666"
+            };
+            await _database.InsertAsync(restaurant3);
+
+            // הוספת שתי מנות למסעדה השלישית
+            var r3Dish1 = new Dish
+            {
+                RestaurantId = restaurant3.RestaurantId,
+                Name = "קערת סמודי טבעונית",
+                Description = "בננה, פירות יער, חלב שקדים וגרנולה ללא גלוטן",
+                Price = 45,
+                Category = "בוקר"
+            };
+            var r3Dish2 = new Dish
+            {
+                RestaurantId = restaurant3.RestaurantId,
+                Name = "טוסט אבוקדו",
+                Description = "לחם כפרי, ממרח אבוקדו טרי, לימון וזרעי שומשום",
+                Price = 52,
+                Category = "בוקר"
+            };
+            await _database.InsertAsync(r3Dish1);
+            await _database.InsertAsync(r3Dish2);
+
+            // יצירת מסעדה רביעית לדוגמה
+            var restaurant4 = new Restaurant
+            {
+                Name = "המטבח האסייתי",
+                Address = "בורוכוב 8, רעננה",
+                PhoneNumber = "09-5555555"
+            };
+            await _database.InsertAsync(restaurant4);
+
+            // הוספת שתי מנות למסעדה הרביעית
+            var r4Dish1 = new Dish
+            {
+                RestaurantId = restaurant4.RestaurantId,
+                Name = "מוקפץ ירקות וטופו",
+                Description = "אטריות אורז, ברוקולי, גזר, פלפל וטופו ברוטב סויה",
+                Price = 58,
+                Category = "עיקריות"
+            };
+            var r4Dish2 = new Dish
+            {
+                RestaurantId = restaurant4.RestaurantId,
+                Name = "סושי אבוקדו ומלפפון",
+                Description = "שמונה יחידות רול צמחוני עם אורז סושי ואצת נורי",
+                Price = 38,
+                Category = "ראשונות"
+            };
+            await _database.InsertAsync(r4Dish1);
+            await _database.InsertAsync(r4Dish2);
+
+            // קישור האלרגנים למנות של המסעדה הראשונה
+            await AddDishAllergenAsync(notSafeDish.DishId, glutenId);
+            await AddDishAllergenAsync(notSafeDish.DishId, lactoseId);
+
+            // קישור אלרגנים למנות של המסעדה השנייה
+            await _database.InsertAsync(new DishAllergen { DishId = r2Dish1.DishId, AllergenId = lactoseId }); // פיצה מרגריטה ללא גלוטן -> לקטוז
+            await _database.InsertAsync(new DishAllergen { DishId = r2Dish2.DishId, AllergenId = lactoseId }); // סלט קפרזה -> לקטוז
+
+            // קישור אלרגנים למנות של המסעדה השלישית
+            await _database.InsertAsync(new DishAllergen { DishId = r3Dish2.DishId, AllergenId = glutenId });  // טוסט אבוקדו -> גלוטן
+                                                                                                               // קערת סמודי טבעונית לל"ג ולל"ל ולכן אין לה קישור
+
+            // קישור אלרגנים למנות של המסעדה הרביעית
+            await _database.InsertAsync(new DishAllergen { DishId = r4Dish1.DishId, AllergenId = glutenId });  // מוקפץ (רוטב סויה) -> גלוטן
+                                                                                                               // סושי אבוקדו ומלפפון הוא ללא גלוטן וללא לקטוז
+                
             }
 
             public async Task ClearAllDataAsync()

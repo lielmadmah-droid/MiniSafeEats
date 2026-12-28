@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniSafeEats.Views.MainPage"
+             Title="מסעדות"
+             FlowDirection="RightToLeft"
+             BackgroundColor="{StaticResource LightAccentColor}"
+              Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, *" Padding="16" RowSpacing="14">
+
+        <!-- כותרת עליונה של מסך הבית -->
+        <VerticalStackLayout Grid.Row="0" Spacing="2" Margin="0,8,0,4">
+            <Label Text="מסעדות"
+                   FontSize="32"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource PrimaryColor}" />
+            <Label Text="בחרו מסעדה כדי לצפות במנות המתאימות לך"
+                   FontSize="15"
+                   TextColor="{StaticResource TextMuted}" />
+        </VerticalStackLayout>
+
+        <!-- רשימת המסעדות עם תמיכה ברענון במשיכה -->
+        <RefreshView Grid.Row="1"
+                     IsRefreshing="{Binding IsBusy}"
+                     Command="{Binding LoadRestaurantsCommand}"
+                     RefreshColor="{StaticResource PrimaryColor}">
+            <CollectionView ItemsSource="{Binding Restaurants}"
+                            SelectionMode="Single">
+                <CollectionView.ItemsLayout>
+                    <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+                </CollectionView.ItemsLayout>
+
+                <!-- עיצוב הכרטיסייה של כל מסעדה ברשימה -->
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border StrokeShape="RoundRectangle 14"
+                                Stroke="{StaticResource SecondaryAccentColor}"
+                                StrokeThickness="1.5"
+                                BackgroundColor="White"
+                                Padding="16">
+                            <VerticalStackLayout Spacing="6">
+                                <!-- שם המסעדה -->
+                                <Label Text="{Binding Name}"
+                                       FontSize="20"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource PrimaryColor}" />
+
+                                <!-- כתובת המסעדה -->
+                                <Label Text="{Binding Address}"
+                                       FontSize="15"
+                                       TextColor="{StaticResource TextDark}" />
+
+                                <!-- מספר טלפון -->
+                                <Label Text="{Binding PhoneNumber}"
+                                       FontSize="14"
+                                       TextColor="{StaticResource TextMuted}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <!-- תצוגה במידה ואין מסעדות להצגה -->
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout HorizontalOptions="Center"
+                                         VerticalOptions="Center"
+                                         Padding="24">
+                        <Label Text="לא נמצאו מסעדות להצגה"
+                               FontSize="16"
+                               HorizontalOptions="Center"
+                               TextColor="{StaticResource TextMuted}" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+</ContentPage>

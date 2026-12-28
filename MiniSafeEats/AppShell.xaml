@@ -18,7 +18,7 @@
     <!-- העמוד הראשי שאליו עוברים רק לאחר התחברות מוצלחת -->
     <ShellContent
         Title="ראשי"
-        ContentTemplate="{DataTemplate local:MainPage}"
+        ContentTemplate="{DataTemplate views:MainPage}"
         Route="MainPage" />
 
 </Shell>
