@@ -46,14 +46,15 @@
        Margin="0,8,0,0" />
 
             <!-- רשימת תיבות סימון לאלרגנים שנטענו ממסד הנתונים -->
-            <CollectionView ItemsSource="{Binding Allergens}"
-                HeightRequest="180">
+            <CollectionView ItemsSource="{Binding Allergens}">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <HorizontalStackLayout Spacing="8"
                                    Padding="0,4"
                                    VerticalOptions="Center">
-                            <CheckBox IsChecked="{Binding IsSelected}" />
+                            <CheckBox 
+                                IsChecked="{Binding IsSelected}" 
+                                Color="DarkCyan"/>
                             <Label Text="{Binding Name}"
                        VerticalOptions="Center" />
                         </HorizontalStackLayout>

@@ -3,24 +3,26 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MiniSafeEats.Views.LoginPage"
-             Title="{Binding Title}"
+             Title="התחברות"
              FlowDirection="RightToLeft"
-             BackgroundColor="{StaticResource LightAccentColor}">
+             BackgroundColor="{StaticResource LightAccentColor}"
+             Shell.NavBarIsVisible="False">
 
     <!-- גלילה למקרה שהמקלדת נפתחת ומסתירה חלק מהמסך בטלפונים קטנים -->
     <ScrollView>
         <!-- סידור כל הרכיבים אחד מתחת לשני -->
-        <VerticalStackLayout Padding="24"
-                             Spacing="16"
-                             VerticalOptions="Center">
+        <VerticalStackLayout Padding="24" Spacing="16" VerticalOptions="Center">
 
-            <!-- כותרת ראשית מעוצבת לפי סגנון הכותרת שהוגדר בקובץ הסגנונות -->
-            <Label Text="Safe Eats"
-                    Style="{StaticResource TitleLabelStyle}"
-                    HorizontalOptions="Center" />
-
+           <!-- תמונת לוגו במסך ההתחברות -->
+            <Image Source="safe_eats.png"
+                HeightRequest="300"
+                WidthRequest="300"
+                Aspect="AspectFit"
+                HorizontalOptions="Center"
+                Margin="0,0,0,10" />
+            
             <!-- תת-כותרת קצרה -->
-            <Label Text="ברוכים הבאים למקום הבטוח שלכם התחברו כדי למצוא מסעדות ומנות בטוחות עבורכם"
+            <Label Text="ברוכים הבאים למקום הבטוח שלכם, התחברו כדי למצוא מסעדות ומנות בטוחות עבורכם. לאכול בחוץ, בראש שקט!"
                    TextColor="{StaticResource TextDark}"
                    HorizontalOptions="Center"
                    FontSize="20"
