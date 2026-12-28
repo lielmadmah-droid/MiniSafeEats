@@ -25,24 +25,24 @@ namespace MiniSafeEats
     		builder.Logging.AddDebug();
 
             builder.Services.AddSingleton<IDataBaseServices, DataBaseServices>();
-            builder.LogIn();
-            builder.Register();
+            builder.ViewModels();
+            builder.Views();
 #endif
             return builder.Build();
         }
 
-        // רישום מסך ההתחברות ומודל התצוגה שלו ליצירה מחודשת בכל פתיחה
-        public static MauiAppBuilder Register(this MauiAppBuilder builder)
+        // רישום תקיית וויוז וכל מה שבפנים ליצירה מחודשת בכל פתיחה
+        public static MauiAppBuilder Views(this MauiAppBuilder builder)
         {
-            builder.Services.AddTransient<RegisterViewModels>();
+            builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<RegisterPage>();
             return builder;
         }
-        // רישום מסך ההרשמה ומודל התצוגה שלו ליצירה מחודשת בכל פתיחה
-        public static MauiAppBuilder LogIn(this MauiAppBuilder builder)
+        // רישום תקיית וויו מודלס וכל מה שבפנים ליצירה מחודשת בכל פתיחה
+        public static MauiAppBuilder ViewModels(this MauiAppBuilder builder)
         {
             builder.Services.AddTransient<LoginViewModels>();
-            builder.Services.AddTransient<LoginPage>();
+            builder.Services.AddTransient<RegisterViewModels>();
             return builder;
         }
     }
