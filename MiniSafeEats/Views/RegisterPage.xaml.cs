@@ -11,4 +11,5 @@ public partial class RegisterPage : ContentPage
         // מקשר את מודל התצוגה לדף כדי שכל קישורי הנתונים יעבדו
         BindingContext = registerVM;
 	}
+
 }

@@ -31,4 +31,8 @@ public partial class MainPage : ContentPage
         // קריאה אסינכרונית לטעינת רשימת המסעדות ממסד הנתונים והמתנה לסיום הטעינה
         await _viewModel.LoadRestaurantsAsync();
     }
+    private async void OnProfileClicked(object sender, EventArgs e)
+    {
+        await Shell.Current.GoToAsync(nameof(ProfilePage));
+    }
 }

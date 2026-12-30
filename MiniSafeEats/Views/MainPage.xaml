@@ -11,16 +11,32 @@
 
     <Grid RowDefinitions="Auto, *" Padding="16" RowSpacing="14">
 
-        <!-- כותרת עליונה של מסך הבית -->
-        <VerticalStackLayout Grid.Row="0" Spacing="2" Margin="0,8,0,4">
-            <Label Text="מסעדות"
-                   FontSize="32"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource PrimaryColor}" />
-            <Label Text="בחרו מסעדה כדי לצפות במנות המתאימות לך"
-                   FontSize="15"
-                   TextColor="{StaticResource TextMuted}" />
-        </VerticalStackLayout>
+        <!-- כותרת עליונה של מסך הבית עם כפתור מעבר לפרופיל -->
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,8,0,4">
+            <VerticalStackLayout Grid.Column="0" Spacing="2">
+                <Label Text="מסעדות"
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource PrimaryColor}" />
+                <Label Text="בחרו מסעדה כדי לצפות במנות המתאימות לך"
+                       FontSize="15"
+                       TextColor="{StaticResource TextMuted}" />
+            </VerticalStackLayout>
+
+            <Button Grid.Column="1"
+                    Text="פרופיל"
+                    Clicked="OnProfileClicked"
+                    BackgroundColor="White"
+                    TextColor="{StaticResource PrimaryColor}"
+                    BorderColor="{StaticResource PrimaryColor}"
+                    BorderWidth="1.5"
+                    CornerRadius="12"
+                    FontSize="14"
+                    FontAttributes="Bold"
+                    Padding="14,6"
+                    HeightRequest="40"
+                    VerticalOptions="Center" />
+        </Grid>
 
         <!-- רשימת המסעדות עם תמיכה ברענון במשיכה -->
         <RefreshView Grid.Row="1"

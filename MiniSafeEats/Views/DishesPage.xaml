@@ -5,22 +5,37 @@
              x:Class="MiniSafeEats.Views.DishesPage"
              Title="{Binding RestaurantName}"
              FlowDirection="RightToLeft"
-             BackgroundColor="{StaticResource LightAccentColor}">
+             BackgroundColor="{StaticResource LightAccentColor}"
+             Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto, *" Padding="16" RowSpacing="14">
 
-        <!-- כותרת עליונה של מסך המנות עם שם המסעדה -->
-        <VerticalStackLayout Grid.Row="0" Spacing="2" Margin="0,4,0,4">
-            <Label Text="{Binding RestaurantName}"
-                   FontSize="28"
-                   FontAttributes="Bold"
-                   TextColor="{StaticResource PrimaryColor}"
-                   HorizontalOptions="Center" />
-            <Label Text="המנות מסומנות בהתאם לאלרגנים האישיים שלך"
-                   FontSize="14"
-                   TextColor="{StaticResource TextMuted}"
-                   HorizontalOptions="Center" />
-        </VerticalStackLayout>
+        <!-- כותרת עליונה עם חץ חזור נקי -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto, *" ColumnSpacing="8" Margin="0,4,0,4">
+            <Button Grid.Column="0"
+                    Text="→"
+                    Clicked="OnBackClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource PrimaryColor}"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"
+                    Padding="0"
+                    HeightRequest="40"
+                    WidthRequest="40" />
+
+            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                <Label Text="{Binding RestaurantName}"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource PrimaryColor}"
+                       HorizontalOptions="Center" />
+                <Label Text="המנות מסומנות בהתאם לאלרגנים האישיים שלך"
+                       FontSize="14"
+                       TextColor="{StaticResource TextMuted}"
+                       HorizontalOptions="Center" />
+            </VerticalStackLayout>
+        </Grid>
 
         <!-- סמל טעינה בזמן שליפת המנות ממסד הנתונים -->
         <ActivityIndicator Grid.Row="1"
