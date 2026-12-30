@@ -504,14 +504,24 @@ namespace MiniSafeEats.Services
                 return safeDishes;
             }
 
-            public async Task<int> GetSafeDishesCountForRestaurantAsync(int restaurantId, int userId)
-            {
-                // משתמשים בפעולה שכבר כתבנו למעלה ופשוט מחזירים את הכמות
-                var safeDishes = await GetSafeDishesForUserAsync(restaurantId, userId);
-                return safeDishes.Count;
-            }
+        public async Task<int> GetSafeDishesCountForRestaurantAsync(int restaurantId, int userId)
+        {
+            await InitAsync();
+            string query = @"
+        SELECT COUNT(*) 
+        FROM Dishes d
+        WHERE d.RestaurantId = ?
+          AND d.DishId NOT IN (
+              SELECT da.DishId 
+              FROM DishAllergens da
+              INNER JOIN UserAllergens ua ON da.AllergenId = ua.AllergenId
+              WHERE ua.UserId = ?
+          )";
+            return await _database.ExecuteScalarAsync<int>(query, restaurantId, userId);
+        }
 
-            public async Task<bool> IsDishSafeForUserAsync(int dishId, int userId)
+
+        public async Task<bool> IsDishSafeForUserAsync(int dishId, int userId)
             {
                 await InitAsync();
 
@@ -529,6 +539,9 @@ namespace MiniSafeEats.Services
                 // מחזירים אמת רק אם אין אף אלרגן משותף בין המנה למשתמשת
                 return !dishLinks.Any(da => userAllergenIds.Contains(da.AllergenId));
             }
-        }
+
+        // שאילתת אגריגציה ספירה הסופרת כמה מנות בטוחות לאכילה יש למשתמשת במסעדה מסוימת
+       
+    }
     }
 

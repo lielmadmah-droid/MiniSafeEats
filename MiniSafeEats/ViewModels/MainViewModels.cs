@@ -50,21 +50,26 @@ namespace MiniSafeEats.ViewModels
             // חיבור פקודת הלחיצה לפונקציה שמנווטת למסך המנות
             SelectRestaurantCommand = new Command<Restaurant>(async (restaurant) => await OnRestaurantSelectedAsync(restaurant));
         }
-        
+
+        // שליפת כל המסעדות ממסד הנתונים ועדכון התצוגה
         // שליפת כל המסעדות ממסד הנתונים ועדכון התצוגה
         public async Task LoadRestaurantsAsync()
         {
             if (IsBusy)
                 return;
-
             try
             {
                 IsBusy = true;
                 var list = await _dbService.GetRestaurantsAsync();
 
+                // שליפת מזהה המשתמשת המחוברת תואם למפתח שנשמר בעת ההתחברות
+                int currentUserId = Preferences.Default.Get("CurrentUserId", 0);
+
                 Restaurants.Clear();
                 foreach (var item in list)
                 {
+                    // שליפת כמות המנות הבטוחות משאילתת האגריגציה הספירה בשירות מסד הנתונים
+                    item.SafeDishesCount = await _dbService.GetSafeDishesCountForRestaurantAsync(item.RestaurantId, currentUserId);
                     Restaurants.Add(item);
                 }
             }
@@ -76,7 +81,6 @@ namespace MiniSafeEats.ViewModels
             {
                 IsBusy = false;
             }
-
         }
         // ניווט למסך המנות עם מזהה המסעדה ושם המסעדה כפרמטרים בנתיב
         private async Task OnRestaurantSelectedAsync(Restaurant? restaurant)

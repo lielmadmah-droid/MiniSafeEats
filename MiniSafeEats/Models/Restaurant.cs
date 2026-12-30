@@ -13,9 +13,14 @@ namespace MiniSafeEats.Models
         public string Name { get; set; }
         public string Address { get; set; }
         public string PhoneNumber { get; set; }
+        
+        [Ignore]
+        public int SafeDishesCount { get; set; }
+        [Ignore]
+        public string SafeDishesText => SafeDishesCount > 0 ? $"{SafeDishesCount} מנות בטוחות עבורך": "אין מנות בטוחות עבורך";
 
-        //יהיה רלוונטי לפרוייקט הגדול שיהיה שימוש חיצוני בגוגל מפות
-        //public double Latitude { get; set; }  
-        //public double Longitude { get; set; }
-    }
+    //יהיה רלוונטי לפרוייקט הגדול שיהיה שימוש חיצוני בגוגל מפות
+    //public double Latitude { get; set; }  
+    //public double Longitude { get; set; }
+}
 }

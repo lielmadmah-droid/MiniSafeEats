@@ -118,6 +118,7 @@ namespace MiniSafeEats.Services
 
         //בודק האם מנה ספציפית בטוחה עבור משתמשת נתונה מחזיר אמת אם אין חפיפה באלרגנים, אחרת שקר משמש במסך פרטי מנה וויו כדי להציג אייקון אזהרה אם המנה מסוכנת למשתמשת
         Task<bool> IsDishSafeForUserAsync(int dishId, int userId);
+
     }
 }
 

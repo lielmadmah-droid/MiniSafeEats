@@ -81,6 +81,12 @@
                                 <Label Text="{Binding PhoneNumber}"
                                        FontSize="14"
                                        TextColor="{StaticResource TextMuted}" />
+                                
+                                <!--כמות מנות בטוחות-->
+                                <Label Text="{Binding SafeDishesText}"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource PrimaryColor}" />
                             </VerticalStackLayout>
                         </Border>
                     </DataTemplate>
