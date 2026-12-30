@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MiniSafeEats.ViewModels"
              x:Class="MiniSafeEats.Views.MainPage"
+             x:Name="ThisPage"
              Title="מסעדות"
              FlowDirection="RightToLeft"
              BackgroundColor="{StaticResource LightAccentColor}"
-              Shell.NavBarIsVisible="False">
+             Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto, *" Padding="16" RowSpacing="14">
 
@@ -39,6 +41,14 @@
                                 StrokeThickness="1.5"
                                 BackgroundColor="White"
                                 Padding="16">
+
+                            <!-- מאפשר ללחוץ על כרטיסיית המסעדה כדי לעבור למסך המנות שלה -->
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer
+                                    Command="{Binding BindingContext.SelectRestaurantCommand, Source={x:Reference ThisPage}}"
+                                    CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+
                             <VerticalStackLayout Spacing="6">
                                 <!-- שם המסעדה -->
                                 <Label Text="{Binding Name}"

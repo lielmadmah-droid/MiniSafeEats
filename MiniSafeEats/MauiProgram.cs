@@ -37,6 +37,7 @@ namespace MiniSafeEats
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<RegisterPage>();
             builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<DishesViewModels>();
             return builder;
         }
         // רישום תקיית וויו מודלס וכל מה שבפנים ליצירה מחודשת בכל פתיחה
@@ -45,6 +46,8 @@ namespace MiniSafeEats
             builder.Services.AddTransient<LoginViewModels>();
             builder.Services.AddTransient<RegisterViewModels>();
             builder.Services.AddTransient<MainViewModels>();
+            builder.Services.AddTransient<DishesPage>();
+
             return builder;
         }
     }

@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Text;
+using MiniSafeEats.Views;
 using System.Windows.Input;
 
 namespace MiniSafeEats.ViewModels
@@ -39,12 +40,17 @@ namespace MiniSafeEats.ViewModels
         // פקודה לרענון רשימת המסעדות במשיכה כלפי מטה
         public ICommand LoadRestaurantsCommand { get; }
 
+        // פקודה שמופעלת כשלוחצים על מסעדה ברשימה כדי לעבור לתפריט שלה
+        public ICommand SelectRestaurantCommand { get; }
+
         public MainViewModels(IDataBaseServices dbService)
         {
             _dbService = dbService;
             LoadRestaurantsCommand = new Command(async () => await LoadRestaurantsAsync());
+            // חיבור פקודת הלחיצה לפונקציה שמנווטת למסך המנות
+            SelectRestaurantCommand = new Command<Restaurant>(async (restaurant) => await OnRestaurantSelectedAsync(restaurant));
         }
-
+        
         // שליפת כל המסעדות ממסד הנתונים ועדכון התצוגה
         public async Task LoadRestaurantsAsync()
         {
@@ -70,7 +76,23 @@ namespace MiniSafeEats.ViewModels
             {
                 IsBusy = false;
             }
+
+        }
+        // ניווט למסך המנות עם מזהה המסעדה ושם המסעדה כפרמטרים בנתיב
+        private async Task OnRestaurantSelectedAsync(Restaurant? restaurant)
+        {
+            // בדיקת בטיחות אם לא נבחרה מסעדה תקינה, לא עושים כלום
+            if (restaurant == null)
+                return;
+
+            // קידוד שם המסעדה כדי שרווחים או תווים מיוחדים בעברית לא ישברו את הנתיב, בצד השני מפענחים חזרה לטקסט רגיל
+            // האופרטור ?? בודק אם השם ריק, אם כן מחזיר מחרוזת ריקה כדי למנוע קריסה
+            string encodedName = Uri.EscapeDataString(restaurant.Name ?? string.Empty);
+
+            // מעבר למסך המנות והעברת מזהה המסעדה ושם המסעדה כפרמטרים בנתיב
+            await Shell.Current.GoToAsync($"{nameof(DishesPage)}?RestaurantId={restaurant.RestaurantId}&RestaurantName={encodedName}");
         }
     }
 }
+
 
