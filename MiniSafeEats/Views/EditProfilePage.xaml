@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniSafeEats.Views.EditProfilePage"
+             Title="עדכון פרטים"
+             FlowDirection="RightToLeft"
+             BackgroundColor="{StaticResource LightAccentColor}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, *" Padding="16" RowSpacing="10">
+
+        <!-- שורת חזור נקייה עם כותרת -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto, *" ColumnSpacing="8">
+            <Button Grid.Column="0"
+                    Text="→"
+                    Clicked="OnBackClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="{StaticResource PrimaryColor}"
+                    FontSize="28"
+                    FontAttributes="Bold"
+                    VerticalOptions="Center"
+                    Padding="0"
+                    HeightRequest="40"
+                    WidthRequest="40" />
+
+            <Label Grid.Column="1"
+                   Text="עדכון אימייל וסיסמה"
+                   FontSize="22"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource PrimaryColor}"
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <!-- תוכן גליל של כרטיסיות העדכון -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="16" Padding="0,6,0,20">
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}"
+                                   IsVisible="{Binding IsLoading}"
+                                   Color="{StaticResource PrimaryColor}"
+                                   HorizontalOptions="Center" />
+
+                <!-- כרטיסיית עדכון כתובת אימייל -->
+                <Border StrokeShape="RoundRectangle 14"
+                        Stroke="{StaticResource SecondaryAccentColor}"
+                        StrokeThickness="1.5"
+                        BackgroundColor="White"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="עדכון כתובת אימייל"
+                               FontSize="17"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryColor}" />
+
+                        <Border StrokeShape="RoundRectangle 8"
+                                Stroke="{StaticResource SecondaryAccentColor}"
+                                BackgroundColor="{StaticResource InputBackground}"
+                                Padding="10,0">
+                            <Entry Text="{Binding NewEmail}"
+                                   Placeholder="כתובת אימייל חדשה"
+                                   Keyboard="Email"
+                                   Style="{StaticResource FormEntryStyle}" />
+                        </Border>
+
+                        <Button Text="עדכן אימייל"
+                                Command="{Binding UpdateEmailCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                FontSize="18"
+                                HeightRequest="45"
+                                IsEnabled="{Binding IsNotLoading}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- כרטיסיית עדכון סיסמה -->
+                <Border StrokeShape="RoundRectangle 14"
+                        Stroke="{StaticResource SecondaryAccentColor}"
+                        StrokeThickness="1.5"
+                        BackgroundColor="White"
+                        Padding="16">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="עדכון סיסמה"
+                               FontSize="17"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource PrimaryColor}" />
+
+                        <Border StrokeShape="RoundRectangle 8"
+                                Stroke="{StaticResource SecondaryAccentColor}"
+                                BackgroundColor="{StaticResource InputBackground}"
+                                Padding="10,0">
+                            <Entry Text="{Binding CurrentPassword}"
+                                   Placeholder="סיסמה נוכחית"
+                                   IsPassword="True"
+                                   Style="{StaticResource FormEntryStyle}" />
+                        </Border>
+
+                        <Border StrokeShape="RoundRectangle 8"
+                                Stroke="{StaticResource SecondaryAccentColor}"
+                                BackgroundColor="{StaticResource InputBackground}"
+                                Padding="10,0">
+                            <Entry Text="{Binding NewPassword}"
+                                   Placeholder="סיסמה חדשה (לפחות 4 תווים)"
+                                   IsPassword="True"
+                                   Style="{StaticResource FormEntryStyle}" />
+                        </Border>
+
+                        <Border StrokeShape="RoundRectangle 8"
+                                Stroke="{StaticResource SecondaryAccentColor}"
+                                BackgroundColor="{StaticResource InputBackground}"
+                                Padding="10,0">
+                            <Entry Text="{Binding ConfirmNewPassword}"
+                                   Placeholder="אימות סיסמה חדשה"
+                                   IsPassword="True"
+                                   Style="{StaticResource FormEntryStyle}" />
+                        </Border>
+
+                        <Button Text="עדכן סיסמה"
+                                Command="{Binding UpdatePasswordCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                FontSize="18"
+                                HeightRequest="45"
+                                IsEnabled="{Binding IsNotLoading}" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>

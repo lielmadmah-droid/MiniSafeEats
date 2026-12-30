@@ -39,6 +39,7 @@ namespace MiniSafeEats
             builder.Services.AddTransient<MainPage>();
             builder.Services.AddTransient<DishesViewModels>();
             builder.Services.AddTransient<ProfileViewModels>();
+            builder.Services.AddTransient<EditProfileViewModels>();
 
             return builder;
         }
@@ -50,6 +51,7 @@ namespace MiniSafeEats
             builder.Services.AddTransient<MainViewModels>();
             builder.Services.AddTransient<DishesPage>();
             builder.Services.AddTransient<ProfilePage>();
+            builder.Services.AddTransient<EditProfilePage>();
 
             return builder;
         }
