@@ -2,7 +2,8 @@
 <Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:local="clr-namespace:MiniSafeEats"
-             x:Class="MiniSafeEats.App">
+             x:Class="MiniSafeEats.App"
+             xmlns:converters="clr-namespace:MiniSafeEats.Converters">
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -10,6 +11,7 @@
                 <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
                 <ResourceDictionary Source="Resources/Styles/GeneralStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+            <converters:BoolToStatusColorConverter x:Key="BoolToColor" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

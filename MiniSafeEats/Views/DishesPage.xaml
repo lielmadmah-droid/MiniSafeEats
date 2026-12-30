@@ -57,8 +57,9 @@
             <!-- עיצוב הכרטיסייה של כל מנה ברשימה -->
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="vm:DishDisplayItem">
+                    <!-- שימוש בקונוורטר לצביעת המסגרת בירוק, בטוח או אדום, מכיל אלרגן -->
                     <Border StrokeShape="RoundRectangle 14"
-                            Stroke="{Binding StatusColor}"
+                            Stroke="{Binding IsSafe, Converter={StaticResource BoolToColor}}"
                             StrokeThickness="1.5"
                             BackgroundColor="White"
                             Padding="16">
@@ -79,10 +80,11 @@
                                         BackgroundColor="{Binding StatusBackgroundColor}"
                                         Padding="10,4"
                                         VerticalOptions="Center">
+                                    <!-- שימוש בקונוורטר לצביעת טקסט הסטטוס בירוק או אדום -->
                                     <Label Text="{Binding StatusText}"
                                            FontSize="12"
                                            FontAttributes="Bold"
-                                           TextColor="{Binding StatusColor}" />
+                                           TextColor="{Binding IsSafe, Converter={StaticResource BoolToColor}}" />
                                 </Border>
                             </Grid>
 
